@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motion Design Course · Amy Hirrell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F5F4F0; --ink: #0D0D0B; --muted: #6B685F;
+      --border: #DDDAD4; --accent: #7B5CF0; --white: #FFFFFF;
+      --card-bg: #ECEAE4; --dark: #0A0810;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 48px; height: 64px; background: rgba(8,8,16,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-logo { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; text-decoration: none; color: #fff; letter-spacing: -0.01em; }
+    .nav-back { display: flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.8); transition: color 0.2s, gap 0.25s; }
+    .nav-back:hover { color: #fff; gap: 14px; }
+
+    /* HERO */
+    .cs-hero { padding-top: 64px; min-height: 88vh; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 72px; padding-left: 48px; padding-right: 48px; background: var(--dark); }
+    .hero-bg { position: absolute; inset: 0; overflow: hidden; background: var(--dark); }
+    .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,16,1) 0%, rgba(8,8,16,0.6) 50%, rgba(8,8,16,0.15) 100%); }
+    .hero-video { position: absolute; top: 0; right: 0; width: 52%; height: 100%; object-fit: cover; object-position: center; opacity: 0.7;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 20%, rgba(0,0,0,0.8) 45%, black 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 20%, rgba(0,0,0,0.8) 45%, black 100%);
+    }
+    .cs-hero-content { position: relative; z-index: 1; }
+    .cs-eyebrow { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 20px; }
+    .cs-title { font-family: 'Fraunces', serif; font-size: clamp(56px, 9vw, 120px); font-weight: 200; line-height: 0.92; letter-spacing: -0.03em; color: #fff; margin-bottom: 16px; }
+    .cs-subtitle { font-family: 'Fraunces', serif; font-size: clamp(18px, 2.6vw, 34px); font-weight: 200; font-style: italic; color: rgba(255,255,255,0.75); margin-bottom: 48px; }
+    .cs-meta-row { display: flex; gap: 48px; flex-wrap: wrap; }
+    .cs-meta-label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .cs-meta-value { font-size: 15px; color: rgba(255,255,255,0.87); }
+
+    /* BODY */
+    .cs-body { max-width: 1080px; margin: 0 auto; padding: 96px 48px 120px; }
+    .section { margin-bottom: 88px; }
+    .section-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .section-heading { font-family: 'Fraunces', serif; font-size: clamp(28px, 3vw, 44px); font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 28px; }
+    .section-heading em { font-style: italic; }
+    .body-text { font-size: 16px; color: var(--muted); line-height: 1.9; margin-bottom: 20px; max-width: 680px; }
+    .body-text strong { color: var(--ink); font-weight: 500; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 72px 0; }
+
+    .callout { background: var(--card-bg); border-left: 3px solid var(--accent); padding: 28px 32px; margin: 32px 0; max-width: 720px; }
+    .callout p { font-size: 19px; font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; line-height: 1.6; color: var(--ink); }
+
+    .role-card { background: var(--ink); padding: 40px; margin: 32px 0; max-width: 720px; }
+    .role-card h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: #fff; margin-bottom: 20px; }
+    .role-card ul { list-style: none; }
+    .role-card ul li { font-size: 16px; color: rgba(245,244,240,0.87); line-height: 1.8; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; }
+    .role-card ul li::before { content: '↳'; color: var(--accent); flex-shrink: 0; }
+    .role-card ul li:last-child { border-bottom: none; }
+
+    .img-full { width: calc(100% + 96px); margin-left: -48px; margin-right: -48px; line-height: 0; margin-top: 48px; overflow: hidden; }
+    .img-full img { width: 100%; display: block; }
+    .img-caption { font-size: 14px; font-style: italic; color: var(--muted); margin-top: 12px; }
+
+    .img-two { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; }
+    .img-two img { width: 100%; display: block; }
+
+    .slide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; border: 1px solid var(--border); }
+    .slide-grid img { width: 100%; display: block; border: 1px solid var(--border); }
+
+    /* Week list */
+    .week-list { list-style: none; margin: 32px 0; max-width: 680px; }
+    .week-list li { display: flex; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 16px; color: var(--muted); align-items: baseline; }
+    .week-list li:first-child { border-top: 1px solid var(--border); }
+    .week-num { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 300; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; min-width: 64px; flex-shrink: 0; }
+    .week-list li strong { color: var(--ink); font-weight: 500; }
+
+    /* Module cards */
+    .tech-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin: 48px 0; }
+    .tech-card { background: var(--dark); padding: 36px 28px 32px; border-top: 2px solid var(--accent); }
+    .tech-card-num { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 300; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; line-height: 1; margin-bottom: 20px; opacity: 0.8; }
+    .tech-card-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; color: #fff; margin-bottom: 14px; line-height: 1.2; }
+    .tech-card-title em { font-style: italic; color: rgba(255,255,255,0.5); }
+    .tech-card-body { font-size: 14px; color: rgba(245,244,240,0.6); line-height: 1.8; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 14px; }
+
+    .stat-row { display: flex; gap: 48px; flex-wrap: wrap; margin: 40px 0; }
+    .stat-item { }
+    .stat-num { font-family: 'Fraunces', serif; font-size: clamp(40px, 5vw, 64px); font-weight: 200; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+    .stat-num em { font-style: italic; color: var(--accent); }
+    .stat-label { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+
+    /* Motion grid */
+    .motion-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-top: 40px; width: calc(100% + 96px); margin-left: -48px; }
+    .motion-cell { background: var(--dark); }
+    .motion-cell video { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+    .motion-cell-label { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(245,244,240,0.5); padding: 12px 16px; }
+
+    /* Outcomes bento */
+    .outcomes-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: calc(100% + 96px); margin-left: -48px; margin-top: 40px; }
+    .o-card { background: var(--dark); padding: 52px 48px; }
+    .o-card-num { font-family: 'Fraunces', serif; font-size: 48px; font-weight: 200; font-style: italic; color: rgba(255,255,255,0.08); line-height: 1; margin-bottom: 20px; }
+    .o-card-title { font-family: 'Fraunces', serif; font-size: clamp(20px, 2vw, 28px); font-weight: 300; color: #fff; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .o-card-title em { font-style: italic; color: rgba(255,255,255,0.4); }
+    .o-card-body { font-size: 16px; color: rgba(245,244,240,0.78); line-height: 1.85; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+
+    .well-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 32px 0; }
+    .well-col { background: var(--bg); padding: 32px 28px; }
+    .well-col h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; margin-bottom: 20px; }
+    .well-col h3 em { font-style: italic; }
+    .well-col ul { list-style: none; }
+    .well-col ul li { font-size: 16px; color: var(--muted); line-height: 1.7; padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: baseline; }
+    .well-col ul li:last-child { border-bottom: none; }
+    .well-col ul li::before { flex-shrink: 0; font-size: 13px; }
+    .went-well li::before { content: '✓'; color: #22c55e; }
+    .didnt-well li::before { content: '↯'; color: var(--accent); }
+
+    .cs-nav { display: flex; justify-content: space-between; align-items: center; padding: 40px 48px; border-top: 1px solid var(--border); background: var(--white); }
+    .cs-nav a { display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 0.2s, gap 0.25s; }
+    .cs-nav a:hover { color: var(--ink); gap: 16px; }
+
+    @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .reveal { opacity: 0; }
+    .reveal.visible { animation: reveal 0.7s ease forwards; }
+
+    /* Slideshow */
+    .slideshow-wrap { position: relative; background: #000; line-height: 0; width: calc(100% + 96px); margin-left: -48px; margin-top: 48px; }
+    .slideshow-slide { display: none; }
+    .slideshow-slide.active { display: block; }
+    .slideshow-slide img { width: 100%; display: block; }
+    .slideshow-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.18); color: #fff; width: 48px; height: 48px; cursor: pointer; font-size: 20px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; z-index: 2; }
+    .slideshow-btn:hover { background: rgba(0,0,0,0.85); }
+    .slideshow-prev { left: 16px; }
+    .slideshow-next { right: 16px; }
+    .slideshow-counter { position: absolute; bottom: 14px; right: 16px; background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.75); font-size: 12px; letter-spacing: 0.14em; padding: 4px 10px; }
+
+    @media (max-width: 900px) {
+      .hero-video { display: none; }
+      nav { padding: 0 24px; }
+      .cs-hero { padding-left: 24px; padding-right: 24px; }
+      .cs-body { padding: 64px 24px 80px; }
+      .img-full { width: 100%; margin-left: 0; margin-right: 0; }
+      .motion-grid { grid-template-columns: 1fr 1fr; width: 100%; margin-left: 0; }
+      .outcomes-bento { grid-template-columns: 1fr; width: 100%; margin-left: 0; }
+      .well-grid { grid-template-columns: 1fr; }
+      .slide-grid { grid-template-columns: 1fr; }
+      .img-two { grid-template-columns: 1fr; }
+      .cs-nav { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">Amy Hirrell</a>
+    <a class="nav-back" href="index.html">← Back to work</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="cs-hero">
+    <div class="hero-bg"></div>
+    <video class="hero-video" src="assets/motion-course/motion-zspace.mp4" autoplay muted loop playsinline></video>
+    <div class="cs-hero-content">
+      <p class="cs-eyebrow">Case Study · 07 · Sky</p>
+      <h1 class="cs-title">Motion<br>Design<br>Course</h1>
+      <p class="cs-subtitle">Upskilling a team to prototype with precision</p>
+      <div class="cs-meta-row">
+        <div><p class="cs-meta-label">Context</p><p class="cs-meta-value">Sky · UI Design Team</p></div>
+        <div><p class="cs-meta-label">My Role</p><p class="cs-meta-value">Lead Designer · Initiator</p></div>
+        <div><p class="cs-meta-label">Duration</p><p class="cs-meta-value">12-week bespoke programme</p></div>
+        <div><p class="cs-meta-label">Tool</p><p class="cs-meta-value">After Effects · Figma · Inspector Spacetime</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cs-body">
+
+    <!-- 1. CONTEXT -->
+    <div class="section reveal">
+      <p class="section-label">The Context</p>
+      <h2 class="section-heading">Glass was going global. <em>Craft standards needed to match.</em></h2>
+      <p class="body-text">Sky Glass is a product defined by its motion. The Llama Curve. Z-space navigation. Rails that ease in with physical weight, focus states that react the moment a user touches the remote. Motion is not a feature of Sky Glass: it is its character. And with Glass about to syndicate internationally, there was no room for ambiguity in how the team worked.</p>
+      <p class="body-text">But for most of the UI design team, motion was someone else's job. Designers could produce exceptional static work in Figma. What they struggled to do was prototype with the accuracy, efficiency, and fidelity the product demanded. The motion system existed in documentation, in guidelines, in the heads of a few specialists. It was not a shared language.</p>
+      <p class="body-text">The result showed in handoff. Developers received Figma files with no motion context. Prototypes demonstrated layout and flow, but not the feel of the product. The standard needed to be higher across the board: more efficient, more accurate, and far more convincing.</p>
+
+      <div class="callout">
+        <p>"Motion is not decoration. On Sky Glass, it is the interface. The team needed to understand it from the inside."</p>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- 2. MY ROLE -->
+    <div class="section reveal">
+      <p class="section-label">The Initiative</p>
+      <h2 class="section-heading">Commissioning <em>a course built from scratch</em></h2>
+      <p class="body-text">I identified the gap, made the case internally, and brought in an external specialist from <strong>digi-training</strong> to build a 12-week course from the ground up: not a generic After Effects tutorial, but a programme built entirely around the Sky Glass interface and its specific interaction patterns.</p>
+      <p class="body-text">Getting it approved meant working across the organisation. I built the pitch and took it to programme managers, workstream planners, leadership, and ops to secure protected time, dedicated budget, and the space the course needed to succeed. That process was its own piece of work before a single session had run.</p>
+      <p class="body-text">The course ran for the full UI design team. Each session covered a specific aspect of the motion system, from foundational After Effects skills through to producing motion specs that could be handed directly to developers.</p>
+
+      <div class="role-card reveal">
+        <h3>Lead Designer</h3>
+        <ul>
+          <li>Identified the skills gap in the team and proposed the course internally</li>
+          <li>Commissioned and briefed digi-training to build a bespoke curriculum around the Sky Glass motion system</li>
+          <li>Defined the scope: Sky Glass motion principles, After Effects, and developer handoff via motion specs</li>
+          <li>Ran the programme for the full UI design team over 12 weeks</li>
+          <li>Ensured the course connected to real work: the motion patterns the team were using on live products</li>
+        </ul>
+      </div>
+
+      <div class="slideshow-wrap" id="pitchSlideshow">
+        <div class="slideshow-slide active"><img src="assets/motion-course/pptx-cover.png" alt="Sky Motion Training title slide" /></div>
+        <div class="slideshow-slide"><img src="assets/motion-course/slide-about.png" alt="About the programme" /></div>
+        <div class="slideshow-slide"><img src="assets/motion-course/slide-overview.png" alt="Course overview" /></div>
+        <div class="slideshow-slide"><img src="assets/motion-course/slide-principles.png" alt="Motion principles" /></div>
+        <div class="slideshow-slide"><img src="assets/motion-course/slide-llama-curve.png" alt="The Llama Curve" /></div>
+        <div class="slideshow-slide"><img src="assets/motion-course/slide-after-effects.png" alt="After Effects workflow" /></div>
+        <div class="slideshow-slide"><img src="assets/motion-course/slide-inspector.png" alt="Inspector Spacetime" /></div>
+        <div class="slideshow-slide"><img src="assets/motion-course/slide-homework.png" alt="Homework brief" /></div>
+        <div class="slideshow-slide"><img src="assets/motion-course/session-list.png" alt="Full session list" /></div>
+        <button class="slideshow-btn slideshow-prev" onclick="slideshowNav('pitchSlideshow',-1)" aria-label="Previous slide">&#8592;</button>
+        <button class="slideshow-btn slideshow-next" onclick="slideshowNav('pitchSlideshow',1)" aria-label="Next slide">&#8594;</button>
+        <div class="slideshow-counter"><span class="slide-cur">1</span> / 9</div>
+      </div>
+      <p class="img-caption">The Sky Motion Training programme, July to October 2022, delivered in partnership with digi-training.</p>
+    </div>
+
+    <hr />
+
+    <!-- 3. THE CURRICULUM -->
+    <div class="section reveal">
+      <p class="section-label">The Curriculum</p>
+      <h2 class="section-heading">Forty hours. <em>One shared motion language.</em></h2>
+      <p class="body-text">The programme was structured across four modules totalling 40 hours, building from first principles in After Effects through to advanced compositing, motion tracking, and developer-ready motion specs. Every module was grounded in the actual Sky Glass interface.</p>
+
+      <div class="tech-cards reveal" style="margin: 40px 0 0; grid-template-columns: 1fr 1fr;">
+        <div class="tech-card">
+          <p class="tech-card-num">12 hours</p>
+          <p class="tech-card-title">The <em>Basics</em></p>
+          <p class="tech-card-body">AE interface, layer organisation, animating shapes and typography, the graph editor, primary and secondary motion, null objects, and a first look at expressions.</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-num">12 hours</p>
+          <p class="tech-card-title">Animating <em>UI</em></p>
+          <p class="tech-card-body">Importing Figma files via Convertify, animating user flows, applying the Llama Curve, micro-interactions, and using null objects to move multiple layers simultaneously.</p>
+        </div>
+      </div>
+      <div class="tech-cards reveal" style="margin: 2px 0 0; grid-template-columns: 1fr 1fr;">
+        <div class="tech-card">
+          <p class="tech-card-num">8 hours</p>
+          <p class="tech-card-title"><em>Cinemagraphs</em></p>
+          <p class="tech-card-body">3D space, compositing, adjustment layers for colour and tone, effects including blurs and particle systems, track mattes for transitions.</p>
+        </div>
+        <div class="tech-card">
+          <p class="tech-card-num">8 hours</p>
+          <p class="tech-card-title">Keying, Tracking <em>and Compositing</em></p>
+          <p class="tech-card-body">Background removal with Keylight, one and two-point motion tracking to map UI mockups into real video footage, UI call-outs highlighting key micro-interactions, and swapping pre-comps for clean handoff.</p>
+        </div>
+      </div>
+
+      <div class="stat-row reveal" style="margin: 48px 0;">
+        <div class="stat-item">
+          <p class="stat-num">22</p>
+          <p class="stat-label">designers invited to the programme</p>
+        </div>
+        <div class="stat-item">
+          <p class="stat-num">17</p>
+          <p class="stat-label">average attendance per session</p>
+        </div>
+        <div class="stat-item">
+          <p class="stat-num">40<em>h</em></p>
+          <p class="stat-label">of bespoke tuition delivered</p>
+        </div>
+      </div>
+
+      <div class="img-two reveal">
+        <img src="assets/motion-course/slide-overview.png" alt="Course overview slide showing 10-week structure" />
+        <img src="assets/motion-course/slide-about.png" alt="What's It All About slide: developing skills in applying motion to UI design" />
+      </div>
+      <p class="img-caption">The curriculum structure and course aims: practical motion skills applied directly to UI design, using After Effects as the primary tool.</p>
+
+      <div class="img-two reveal" style="margin-top: 2px;">
+        <img src="assets/motion-course/slide-after-effects.png" alt="What's After Effects slide showing AE as industry-leading 2D animation and compositing tool" />
+        <img src="assets/motion-course/slide-homework.png" alt="Homework task slide: recreate a UI screen in After Effects and add motion" />
+      </div>
+      <p class="img-caption">Sessions introduced After Effects from first principles, with homework tasks to reinforce each week's learning outside the classroom.</p>
+
+      <div style="margin-top: 40px;">
+        <img src="assets/motion-course/session-list.png" alt="Google Drive showing session folders shared by richard.gray, from Session 1 in July 2022 through to Session 7 in September 2022" style="width: 100%; display: block; border: 1px solid var(--border);" />
+      </div>
+      <p class="img-caption">Session materials, slides, and recordings shared via Google Drive across all 10 sessions, from introduction to After Effects through to advanced motion tracking and compositing.</p>
+    </div>
+
+    <hr />
+
+    <!-- 4. THE MOTION SYSTEM -->
+    <div class="section reveal">
+      <p class="section-label">The Motion System</p>
+      <h2 class="section-heading">Learning to think <em>in the Llama Curve</em></h2>
+      <p class="body-text">A central part of the course was grounding the team in the Sky Glass motion philosophy. Sky Glass uses realtime interaction: the interface reacts immediately and continuously to what a user is doing, rather than playing back a fixed animation. Understanding that distinction changed how designers thought about every transition.</p>
+      <p class="body-text">The Llama Curve is the easing at the heart of Sky Glass. Fast at the start, drifting into a slower, more natural end. Cubic bezier values: 0.33, 0.00, 0.16, 1.00. Designers who had never thought about easing before came out of this course with that value memorised, because they had built it themselves in After Effects.</p>
+
+      <div class="img-two reveal" style="margin-top: 40px;">
+        <img src="assets/motion-course/slide-principles.png" alt="The 12 Principles of UX in Motion: Sky Glass uses realtime interaction with the interface reacting immediately to the user" />
+        <img src="assets/motion-course/slide-llama-curve.png" alt="The Llama Curve: cubic bezier 0.33 0.00 0.16 1.00, initially fast before easing into a slower drift" />
+      </div>
+      <p class="img-caption">The two foundational concepts: UX in motion with meaning (not decoration), and the Llama Curve, the consistent easing signature across every Sky Glass animation.</p>
+
+      <p class="body-text" style="margin-top: 40px;">A core part of the tooling sessions was <strong>EaseCopy</strong>, a script that solves one of the most repetitive problems in motion work: manually re-applying the Llama Curve easing to every new animation. EaseCopy lets you copy a set of keyframe easing values and paste them across multiple layers instantly, so the correct easing stops being something to recreate from scratch each time and becomes a one-click standard across the whole project.</p>
+      <p class="body-text">The course also covered <strong>Inspector Spacetime</strong>, an After Effects script that extracts keyframe data and translates it into a motion specs file for Figma. For the first time, designers could build an animation, extract the timing values, and hand them directly to a developer as a precise specification, not an approximation.</p>
+
+      <img src="assets/motion-course/slide-inspector.png" alt="Inspector Spacetime After Effects script showing keyframe data for Developing Rail Animations: total duration 1920ms, position and timing values exported as Figma motion specs" style="width: 100%; display: block; margin-top: 32px; border: 1px solid var(--border);" />
+      <p class="img-caption">Inspector Spacetime: extracting keyframe timing data from After Effects and translating it into developer-ready motion specs via Figma.</p>
+    </div>
+
+    <hr />
+
+    <!-- 5. THE PATTERNS -->
+    <div class="section reveal">
+      <p class="section-label">The Patterns in Motion</p>
+      <h2 class="section-heading">Every interaction <em>taught from first principles</em></h2>
+      <p class="body-text">The core of the course was hands-on recreation of the actual Sky Glass motion patterns. Participants built each one themselves in After Effects, applying the Llama Curve, matching the timing values, understanding why each pattern felt the way it did. By the end, the team could not just recognise the patterns: they could build and specify them.</p>
+
+      <div class="motion-grid reveal">
+        <div class="motion-cell">
+          <video src="assets/motion-course/motion-zspace.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Z-space navigation</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/motion-course/motion-rail.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Rail navigation</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/motion-course/motion-rail-vertical.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Vertical rail</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/motion-course/motion-page.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Page transition</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/motion-course/motion-focus.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Focus state</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/motion-course/motion-focus-semi.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Focus and semi-focus</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/motion-course/motion-button.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Button transition</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/sky-glass/motion-curve.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">The Llama Curve</p>
+        </div>
+      </div>
+      <p class="img-caption" style="margin-top: 12px;">The eight core Sky Glass motion patterns, each built and specified by the team during the course: Z-space, rails, page transitions, focus states, buttons, and the Llama Curve itself.</p>
+
+      <div class="img-full reveal" style="margin-top: 48px;">
+        <img src="assets/motion-course/pptx-retro-bg.png" alt="Adobe After Effects workspace showing a designer animating a Sky platform UI, with Rutherford Falls content, layer timeline, and composition panels visible" />
+      </div>
+      <p class="img-caption">A designer mid-session in After Effects, animating a Sky entertainment platform UI complete with content rails and show artwork, applying the skills and Llama Curve easing taught across the programme.</p>
+
+      <div class="callout" style="margin-top: 48px;">
+        <p>"I forgot how UX motion is an essential part of every animation and this course made me remember that."</p>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- 6. THE MOTION GUILD -->
+    <div class="section reveal">
+      <p class="section-label">The Motion Guild</p>
+      <h2 class="section-heading">Training was <em>one pillar of four</em></h2>
+      <p class="body-text">The training course sat within a broader initiative called the Motion Guild, which covered four areas: Culture, Process, Training, and Resources. The goal was to build sustained motion capability across the design organisation, not just a one-off course. The Guild produced a permanent library of session recordings, reference assets, and motion spec templates on the server, so new starters could onboard to Sky Glass motion independently from day one.</p>
+      <p class="body-text">The wider outputs of the Motion Guild included motion prototypes, UI studies, and design specifications that fed directly into product work. The switcher, the menu affordance, the Glass logo lockups: these were produced by the team as part of the broader motion practice the Guild was building.</p>
+
+      <div class="motion-grid reveal" style="grid-template-columns: 1fr 1fr;">
+        <div class="motion-cell">
+          <video src="assets/motion-course/guild-switcher-glance.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Switcher to Glance</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/motion-course/guild-switcher-lr.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Switcher navigation</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/motion-course/guild-logo-bottomleft.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Glass logo: bottom left</p>
+        </div>
+        <div class="motion-cell">
+          <video src="assets/motion-course/guild-logo-minitv.mp4" autoplay muted loop playsinline></video>
+          <p class="motion-cell-label">Glass logo: mini TV</p>
+        </div>
+      </div>
+      <p class="img-caption" style="margin-top: 12px;">Motion Guild outputs: switcher patterns and Sky Glass logo lockups, produced as part of the wider motion practice the Guild was building across the team.</p>
+
+      <div class="img-full reveal" style="margin-top: 40px; line-height: 0;">
+        <video src="assets/motion-course/guild-menu-affordance.mp4" autoplay muted loop playsinline style="width: 100%; display: block;"></video>
+      </div>
+      <p class="img-caption">Menu affordance study showing glints, spotlight, and glass material behaviours in the Sky Glass interface.</p>
+    </div>
+
+    <hr />
+
+    <!-- 7. OUTCOMES -->
+    <div class="section reveal">
+      <p class="section-label">Outcomes</p>
+      <h2 class="section-heading">What <em>changed</em></h2>
+
+      <div class="outcomes-bento">
+        <div class="o-card">
+          <p class="o-card-num">01</p>
+          <p class="o-card-title">Prototype fidelity <em>raised across the team</em></p>
+          <p class="o-card-body">Every UI designer on the team came out of the course able to produce high-fidelity motion prototypes in After Effects, using the correct Sky Glass easing values, timing, and interaction patterns. Prototypes went from showing what to showing how.</p>
+        </div>
+        <div class="o-card">
+          <p class="o-card-num">02</p>
+          <p class="o-card-title">A shared <em>motion vocabulary</em></p>
+          <p class="o-card-body">The Llama Curve, Z-space, semi-focus: these stopped being specialist terms and became common language across the whole team. Design reviews and critiques became sharper because everyone was talking about motion from the same foundation.</p>
+        </div>
+        <div class="o-card">
+          <p class="o-card-num">03</p>
+          <p class="o-card-title">Developer handoff <em>with precision</em></p>
+          <p class="o-card-body">Inspector Spacetime changed the quality of motion specs at handoff. Developers received exact bezier values and timing data, extracted directly from After Effects, rather than approximations from a written brief or a designer's verbal description.</p>
+        </div>
+        <div class="o-card">
+          <p class="o-card-num">04</p>
+          <p class="o-card-title">The Motion Guild: <em>a library that outlasted the course</em></p>
+          <p class="o-card-body">The programme produced a lasting team resource: session recordings, assets, motion spec templates, and reference files, all stored on the server under the Motion Guild. New starters could onboard to Sky Glass motion independently from day one.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- 7. REFLECTION -->
+    <div class="section reveal">
+      <p class="section-label">Reflection</p>
+      <h2 class="section-heading">What I took <em>away</em></h2>
+
+      <div class="well-grid">
+        <div class="well-col went-well">
+          <h3>What <em>worked</em></h3>
+          <ul>
+            <li>Building the course around real Sky Glass patterns gave it immediate relevance. Designers were not learning abstract animation: they were learning the product they worked on every day.</li>
+            <li>Commissioning digi-training freed me to focus on the brief and the outcomes rather than the delivery, and brought in expertise the team could not have built internally at that speed.</li>
+            <li>The Motion Guild became a lasting artefact: session recordings, assets, and motion spec templates on the server meant the learning did not disappear when the course ended.</li>
+            <li>Inspector Spacetime had an immediate and visible impact on handoff quality, giving the team a concrete tool to carry into their daily work.</li>
+          </ul>
+        </div>
+        <div class="well-col didnt-well">
+          <h3>What I'd <em>push further</em></h3>
+          <ul>
+            <li>A follow-on session six months later would have consolidated the learning and pushed the team further into advanced compositing and cinemagraphs, which proved harder to apply to live work immediately.</li>
+            <li>Running the course for a second cohort, including newer joiners, would have spread the impact further rather than limiting it to the team who attended the original programme.</li>
+            <li>A follow-on advanced session six months later would have consolidated cinemagraph and compositing skills, which proved harder to apply to live work immediately.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CASE NAV -->
+  <div class="cs-nav">
+    <a href="cs-bootloader.html">← Previous: Universal Bootloader</a>
+    <a href="cs-bupa-appointments.html">Next: Bupa Appointments →</a>
+  </div>
+
+  <script>
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+    initReveal();
+
+    function slideshowNav(id, dir) {
+      const wrap = document.getElementById(id);
+      const slides = wrap.querySelectorAll('.slideshow-slide');
+      const counter = wrap.querySelector('.slide-cur');
+      let cur = Array.from(slides).findIndex(s => s.classList.contains('active'));
+      slides[cur].classList.remove('active');
+      cur = (cur + dir + slides.length) % slides.length;
+      slides[cur].classList.add('active');
+      if (counter) counter.textContent = cur + 1;
+    }
+  </script>
+
+</body>
+</html>
