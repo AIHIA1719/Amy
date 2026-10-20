@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bupa Appointments · Amy Hirrell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F5F4F0; --ink: #0D0D0B; --muted: #6B685F;
+      --border: #DDDAD4; --accent: #0079C8; --white: #FFFFFF;
+      --card-bg: #ECEAE4; --dark: #071A3A;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+
+    /* PASSWORD GATE */
+    #gate { position: fixed; inset: 0; z-index: 9999; background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 48px; }
+    .gate-logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: rgba(255,255,255,0.6); letter-spacing: -0.01em; }
+    .gate-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-align: center; }
+    .gate-title { font-family: 'Fraunces', serif; font-size: clamp(28px, 4vw, 44px); font-weight: 200; color: #fff; text-align: center; line-height: 1.15; letter-spacing: -0.02em; }
+    .gate-title em { font-style: italic; color: rgba(255,255,255,0.5); }
+    .gate-form { display: flex; gap: 0; width: 100%; max-width: 400px; }
+    .gate-input { flex: 1; padding: 16px 20px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-right: none; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 300; outline: none; }
+    .gate-input::placeholder { color: rgba(255,255,255,0.3); }
+    .gate-input:focus { border-color: var(--accent); }
+    .gate-btn { padding: 16px 28px; background: var(--accent); border: none; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s; }
+    .gate-btn:hover { opacity: 0.85; }
+    .gate-error { font-size: 13px; color: #FF8A8A; opacity: 0; transition: opacity 0.2s; }
+    .gate-error.show { opacity: 1; }
+    #page { display: none; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 48px; height: 64px; background: rgba(7,26,58,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-logo { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; text-decoration: none; color: #fff; letter-spacing: -0.01em; }
+    .nav-back { display: flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.8); transition: color 0.2s, gap 0.25s; }
+    .nav-back:hover { color: #fff; gap: 14px; }
+
+    /* HERO */
+    .cs-hero { padding-top: 64px; min-height: 88vh; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 72px; padding-left: 48px; padding-right: 48px; background: var(--dark); }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 75% 40%, rgba(0,121,200,0.35) 0%, rgba(7,26,58,0) 60%), var(--dark); }
+    .hero-img { position: absolute; top: 50%; right: -2%; width: 54%; transform: translateY(-46%); filter: drop-shadow(0 24px 48px rgba(0,0,0,0.45)); }
+    .cs-hero-content { position: relative; z-index: 1; max-width: 640px; }
+    .cs-eyebrow { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 20px; }
+    .nda-pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(90,180,240,0.5); padding: 6px 16px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(140,205,250,0.95); margin-bottom: 24px; }
+    .cs-title { font-family: 'Fraunces', serif; font-size: clamp(56px, 9vw, 120px); font-weight: 200; line-height: 0.92; letter-spacing: -0.03em; color: #fff; margin-bottom: 16px; }
+    .cs-subtitle { font-family: 'Fraunces', serif; font-size: clamp(18px, 2.6vw, 34px); font-weight: 200; font-style: italic; color: rgba(255,255,255,0.75); margin-bottom: 48px; }
+    .cs-meta-row { display: flex; gap: 48px; flex-wrap: wrap; }
+    .cs-meta-label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .cs-meta-value { font-size: 15px; color: rgba(255,255,255,0.87); }
+
+    /* BODY */
+    .cs-body { max-width: 1080px; margin: 0 auto; padding: 96px 48px 120px; }
+    .section { margin-bottom: 88px; }
+    .section-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .section-heading { font-family: 'Fraunces', serif; font-size: clamp(28px, 3vw, 44px); font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 28px; }
+    .section-heading em { font-style: italic; }
+    .body-text { font-size: 16px; color: var(--muted); line-height: 1.9; margin-bottom: 20px; max-width: 680px; }
+    .body-text strong { color: var(--ink); font-weight: 500; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 72px 0; }
+
+    .callout { background: var(--card-bg); border-left: 3px solid var(--accent); padding: 28px 32px; margin: 32px 0; max-width: 720px; }
+    .callout p { font-size: 19px; font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; line-height: 1.6; color: var(--ink); }
+
+    .findings { list-style: none; margin: 24px 0; max-width: 680px; }
+    .findings li { padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 16px; color: var(--muted); line-height: 1.7; display: flex; gap: 16px; align-items: baseline; }
+    .findings li::before { content: '-'; color: var(--accent); flex-shrink: 0; }
+    .findings li:first-child { border-top: 1px solid var(--border); }
+    .findings li strong { color: var(--ink); font-weight: 500; }
+
+    .role-card { background: var(--dark); padding: 40px; margin: 32px 0; max-width: 720px; }
+    .role-card h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: #fff; margin-bottom: 20px; }
+    .role-card ul { list-style: none; }
+    .role-card ul li { font-size: 16px; color: rgba(245,244,240,0.87); line-height: 1.8; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; }
+    .role-card ul li::before { content: '↳'; color: #5AB4F0; flex-shrink: 0; }
+    .role-card ul li:last-child { border-bottom: none; }
+
+    .two-col-text { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 32px; }
+    .two-col-text h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; margin-bottom: 14px; }
+    .two-col-text h3 em { font-style: italic; }
+    .two-col-text p { font-size: 16px; color: var(--muted); line-height: 1.8; }
+
+    .img-full { width: calc(100% + 96px); margin-left: -48px; margin-right: -48px; line-height: 0; margin-top: 48px; overflow: hidden; }
+    .img-full img { width: 100%; display: block; }
+    .img-caption { font-size: 14px; font-style: italic; color: var(--muted); margin-top: 12px; }
+    .img-caption.center { text-align: center; }
+
+    .img-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+    .img-two img { width: 100%; display: block; }
+
+    /* Screens: UI captures sit on a soft panel so white UI doesn't bleed into the page */
+    .screen-panel { background: #E3EDF5; padding: 48px 40px; margin-top: 40px; border-radius: 4px; }
+    .screen-row { display: flex; justify-content: center; align-items: flex-start; gap: 28px; flex-wrap: wrap; }
+    .screen-row figure { flex: 0 1 230px; text-align: center; }
+    .screen-row.wide figure { flex-basis: 280px; }
+    .shot { width: 100%; display: block; background: #fff; border-radius: 10px; box-shadow: 0 12px 32px rgba(7,26,58,0.14); }
+    .screen-row figcaption { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+    .screen-single { display: block; max-width: 100%; margin: 0 auto; }
+    .flow-arrow { align-self: center; color: var(--accent); font-size: 22px; }
+
+    .v2-split { display: grid; grid-template-columns: 1.7fr 1fr; gap: 32px; align-items: center; margin-top: 40px; }
+    .v2-split img { width: 100%; display: block; }
+
+    .tech-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin: 48px 0; }
+    .tech-card { background: var(--dark); padding: 44px 36px 40px; border-top: 2px solid var(--accent); }
+    .tech-card-num { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 300; color: #5AB4F0; letter-spacing: 0.16em; text-transform: uppercase; line-height: 1; margin-bottom: 28px; opacity: 0.8; }
+    .tech-card-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: #fff; margin-bottom: 16px; line-height: 1.15; letter-spacing: -0.01em; }
+    .tech-card-title em { font-style: italic; color: rgba(255,255,255,0.55); }
+    .tech-card-body { font-size: 15px; color: rgba(245,244,240,0.7); line-height: 1.85; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
+
+    .outcomes-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: calc(100% + 96px); margin-left: -48px; margin-top: 40px; }
+    .o-card { background: var(--dark); padding: 52px 48px; }
+    .o-card-num { font-family: 'Fraunces', serif; font-size: 48px; font-weight: 200; font-style: italic; color: rgba(255,255,255,0.1); line-height: 1; margin-bottom: 20px; }
+    .o-card-title { font-family: 'Fraunces', serif; font-size: clamp(20px, 2vw, 28px); font-weight: 300; color: #fff; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .o-card-title em { font-style: italic; color: rgba(255,255,255,0.45); }
+    .o-card-body { font-size: 16px; color: rgba(245,244,240,0.78); line-height: 1.85; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+
+    .stat-row { display: flex; gap: 48px; flex-wrap: wrap; margin: 40px 0; }
+    .stat-num { font-family: 'Fraunces', serif; font-size: clamp(40px, 5vw, 64px); font-weight: 200; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+    .stat-num em { font-style: italic; color: var(--accent); }
+    .stat-label { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 8px; max-width: 220px; }
+    .stat-note { font-size: 13px; color: var(--muted); font-style: italic; max-width: 680px; margin-top: -16px; margin-bottom: 24px; }
+
+    .well-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 32px 0; }
+    .well-col { background: var(--bg); padding: 32px 28px; }
+    .well-col h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; margin-bottom: 20px; }
+    .well-col h3 em { font-style: italic; }
+    .well-col ul { list-style: none; }
+    .well-col ul li { font-size: 16px; color: var(--muted); line-height: 1.7; padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: baseline; }
+    .well-col ul li:last-child { border-bottom: none; }
+    .well-col ul li::before { flex-shrink: 0; font-size: 13px; }
+    .went-well li::before { content: '✓'; color: #22c55e; }
+    .didnt-well li::before { content: '↯'; color: var(--accent); }
+
+    .cs-nav { display: flex; justify-content: space-between; align-items: center; padding: 40px 48px; border-top: 1px solid var(--border); background: var(--white); }
+    .cs-nav a { display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 0.2s, gap 0.25s; }
+    .cs-nav a:hover { color: var(--ink); gap: 16px; }
+
+    @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .reveal { opacity: 0; }
+    .reveal.visible { animation: reveal 0.7s ease forwards; }
+
+    @media (max-width: 900px) {
+      .hero-img { display: none; }
+      nav { padding: 0 24px; }
+      .cs-hero { padding-left: 24px; padding-right: 24px; }
+      .cs-body { padding: 64px 24px 80px; }
+      .img-full { width: 100%; margin-left: 0; margin-right: 0; }
+      .two-col-text { grid-template-columns: 1fr; gap: 32px; }
+      .outcomes-bento { grid-template-columns: 1fr; width: 100%; margin-left: 0; }
+      .well-grid { grid-template-columns: 1fr; }
+      .tech-cards { grid-template-columns: 1fr; }
+      .img-two { grid-template-columns: 1fr; }
+      .v2-split { grid-template-columns: 1fr; }
+      .v2-split .mobile { max-width: 240px; margin: 0 auto; }
+      .screen-panel { padding: 32px 20px; }
+      .flow-arrow { display: none; }
+      .stat-row { gap: 32px; }
+      .cs-nav { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PASSWORD GATE -->
+  <div id="gate">
+    <p class="gate-logo">Amy Hirrell</p>
+    <div style="text-align:center;">
+      <p class="gate-label" style="margin-bottom: 16px;">Case Study · NDA Protected</p>
+      <p class="gate-title">Bupa <em>Appointment Redesign</em></p>
+    </div>
+    <div style="width:100%;max-width:400px;">
+      <div class="gate-form">
+        <input class="gate-input" id="pwInput" type="password" placeholder="Enter password" autocomplete="off" />
+        <button class="gate-btn" onclick="checkPassword()">Enter</button>
+      </div>
+      <p class="gate-error" id="gateError">Incorrect password. Please try again.</p>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT (hidden until password entered) -->
+  <div id="page">
+
+    <nav>
+      <a class="nav-logo" href="index.html">Amy Hirrell</a>
+      <a class="nav-back" href="index.html">← Back to work</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="cs-hero">
+      <div class="hero-bg"></div>
+      <img class="hero-img" src="assets/bupa/hero-laptop.png" alt="Redesigned Bupa appointment page on a laptop, showing nearby clinics, filters and a map" />
+      <div class="cs-hero-content">
+        <p class="cs-eyebrow">Case Study · 08 · Bupa</p>
+        <div class="nda-pill">NDA Protected</div>
+        <h1 class="cs-title">Bupa</h1>
+        <p class="cs-subtitle">Making appointment availability easier to act on</p>
+        <div class="cs-meta-row">
+          <div><p class="cs-meta-label">Product</p><p class="cs-meta-value">Online booking · bupa.co.uk</p></div>
+          <div><p class="cs-meta-label">My Role</p><p class="cs-meta-value">Lead Product Designer</p></div>
+          <div><p class="cs-meta-label">Team</p><p class="cs-meta-value">Design, content, engineering, analytics, research</p></div>
+          <div><p class="cs-meta-label">Scope</p><p class="cs-meta-value">Desktop + mobile · A/B testing · Iteration</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cs-body">
+
+      <!-- 1. CONTEXT -->
+      <div class="section reveal">
+        <p class="section-label">The Context</p>
+        <h2 class="section-heading">The step where <em>bookings stalled</em></h2>
+        <p class="body-text">Bupa's online booking journey lets people book health assessments at clinics across the UK. It works for two very different audiences: individual customers paying for themselves (B2C), and corporate members booking through their employer (B2B).</p>
+        <p class="body-text">Of every step in the journey, the appointment page had the <strong>lowest progression</strong>. A previous test on the page hadn't met its hypothesis, and repeated "no appointment availability" messages kept turning up. People were arriving ready to book and leaving without an appointment.</p>
+
+        <div class="callout">
+          <p>"Show available options first, then explain how preferences change the results."</p>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 2. MY ROLE -->
+      <div class="section reveal">
+        <p class="section-label">My Role</p>
+        <h2 class="section-heading">Design lead, <em>from first test to retest</em></h2>
+        <p class="body-text">I led the design of the redesigned appointment picker and iterated it after the first test, using research findings to guide each round of changes and further user testing. It was a genuinely cross-functional piece of work: design, content, engineering, analytics and research working through the problem together.</p>
+
+        <div class="role-card reveal">
+          <h3>Lead Product Designer</h3>
+          <ul>
+            <li>Designed the consolidated appointment picker across desktop and mobile</li>
+            <li>Ran the reset design, journey updates and font review following the first A/B test</li>
+            <li>Partnered with Content Design on availability indicators, empty states and how we described API limits</li>
+            <li>Worked with engineering on API behaviour, filters, date handling and eligibility constraints</li>
+            <li>Used analytics, FullStory replays and user testing to locate where B2B customers were dropping off</li>
+            <li>Defined reusable component states for filters and navigation controls</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 3. THE PROBLEM -->
+      <div class="section reveal">
+        <p class="section-label">The Problem</p>
+        <h2 class="section-heading">Choose before <em>you can compare</em></h2>
+        <p class="body-text">The original journey asked people to make decisions before they could see what was available. Doctor preference first, then a date, and only then a list of appointment slots. Each choice quietly narrowed the search, so by the time someone reached the results there might be nothing left to book.</p>
+        <p class="body-text">Preferences had become restrictions. And when the search came back empty, the only option was to go back and guess again.</p>
+
+        <div class="screen-panel reveal">
+          <div class="screen-row">
+            <figure><img class="shot" src="assets/bupa/control-preference.png" alt="Original journey step one: choose a doctor preference" /><figcaption>01 · Doctor preference</figcaption></figure>
+            <span class="flow-arrow">→</span>
+            <figure><img class="shot" src="assets/bupa/control-date.png" alt="Original journey step two: choose a date from a calendar" /><figcaption>02 · Choose a date</figcaption></figure>
+            <span class="flow-arrow">→</span>
+            <figure><img class="shot" src="assets/bupa/control-slots.png" alt="Original journey step three: appointment slots shown only after earlier choices" /><figcaption>03 · See appointments</figcaption></figure>
+          </div>
+        </div>
+        <p class="img-caption">The control journey: three sequential gates before a single slot is visible.</p>
+      </div>
+
+      <hr />
+
+      <!-- 4. CONSTRAINTS -->
+      <div class="section reveal">
+        <p class="section-label">Constraints</p>
+        <h2 class="section-heading">Boundaries <em>we had to respect</em></h2>
+        <p class="body-text">A redesign can't create appointments that don't exist. Whatever we did had to work honestly within real clinic capacity and real technical limits.</p>
+
+        <div class="tech-cards reveal">
+          <div class="tech-card">
+            <p class="tech-card-num">01</p>
+            <p class="tech-card-title">Finite <em>supply</em></p>
+            <p class="tech-card-body">Clinics have a fixed number of slots. Preferences and add-ons filter what's shown, so a narrow search can genuinely return nothing, and the design has to say so clearly.</p>
+          </div>
+          <div class="tech-card">
+            <p class="tech-card-num">02</p>
+            <p class="tech-card-title">A 120-day <em>search horizon</em></p>
+            <p class="tech-card-body">The availability API searches up to 120 days ahead, with eligibility checks that needed to behave the same on mobile and desktop.</p>
+          </div>
+          <div class="tech-card">
+            <p class="tech-card-num">03</p>
+            <p class="tech-card-title">Limited <em>space</em></p>
+            <p class="tech-card-body">A sticky nav, a map, clinic lists and slot pickers all competing for room, with small laptop viewports exposing every trade-off.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 5. DISCOVERY -->
+      <div class="section reveal">
+        <p class="section-label">Discovery</p>
+        <h2 class="section-heading">Visibility, <em>not just availability</em></h2>
+        <p class="body-text">I looked beyond healthcare at how booking products handle location, date and slot choice, from salon booking that leads with a date and then surfaces alternatives, to services that gate everything behind a login. Alongside existing observations and data, it reframed the problem. The issue wasn't only how many appointments existed. It was whether people could see them.</p>
+
+        <ul class="findings">
+          <li><span><strong>First viable appointment.</strong> Surface the soonest availability and alternatives upfront.</span></li>
+          <li><span><strong>Nearby clinics.</strong> Compare locations without restarting the search.</span></li>
+          <li><span><strong>Contextual preferences.</strong> Refine, sort and edit without leaving the results page.</span></li>
+          <li><span><strong>Truthful explanations.</strong> Say when a preference reduces the options shown.</span></li>
+        </ul>
+
+        <div class="img-two reveal">
+          <img src="assets/bupa/workshop-problem-space.png" alt="Workshop board mapping customer problems and desired outcomes" />
+          <img src="assets/bupa/workshop-opportunities.png" alt="Workshop board of opportunities, constraints and next steps" />
+        </div>
+        <p class="img-caption">Cross-team workshops: defining the problem space, then opportunities, constraints and next steps.</p>
+      </div>
+
+      <hr />
+
+      <!-- 6. EXPLORATION -->
+      <div class="section reveal">
+        <p class="section-label">Exploration</p>
+        <h2 class="section-heading">Several <em>viable directions</em></h2>
+        <p class="body-text">There was more than one way to bring availability forward. I explored a calendar-first route with recommended dates, an inline layout combining clinic, date and time, and a version that moved preferences into filters on the results page. Not every concept went to test, but comparing them side by side made the trade-offs much easier to discuss with the team.</p>
+
+        <div class="screen-panel reveal">
+          <div class="screen-row">
+            <figure><img class="shot" src="assets/bupa/explore-calendar-first.png" alt="Exploration A: calendar-first with recommended dates" /><figcaption>A · Calendar-first</figcaption></figure>
+            <figure><img class="shot" src="assets/bupa/explore-inline.png" alt="Exploration B: inline clinic, date and time selection" /><figcaption>B · Inline clinic + date</figcaption></figure>
+            <figure><img class="shot" src="assets/bupa/explore-filters.png" alt="Exploration C: preferences moved into results-page filters" /><figcaption>C · Filters variant</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="img-full reveal">
+          <img src="assets/bupa/journey-flows.png" alt="Journey map showing explored flows from early concepts through to the final V2 picker" />
+        </div>
+        <p class="img-caption">The journey evolved in stages: early maps, intermediate flows with zero-results recovery, V1 refinement, then the final V2 picker.</p>
+      </div>
+
+      <hr />
+
+      <!-- 7. THE DESIGN -->
+      <div class="section reveal">
+        <p class="section-label">The Design</p>
+        <h2 class="section-heading">One view for <em>clinics and appointments</em></h2>
+        <p class="body-text">The redesign collapsed the earlier preference and date steps into a single consolidated appointment picker. People land on nearby clinics with their next available appointments already showing, then refine with filters in context, without ever leaving the page.</p>
+
+        <div class="v2-split reveal">
+          <img src="assets/bupa/v2-desktop.png" alt="V2 desktop appointment picker with clinic cards, filters and date rail" class="shot" />
+          <img src="assets/bupa/v2-mobile-iphone.png" alt="V2 mobile appointment picker on an iPhone" class="mobile" />
+        </div>
+        <p class="img-caption">Final V2 on desktop and mobile: the same decision model on both.</p>
+
+        <ul class="findings" style="margin-top: 40px;">
+          <li><span><strong>Hidden availability brought into one view,</strong> so people see real options before committing to anything.</span></li>
+          <li><span><strong>Clinic list and slot picker consolidated,</strong> so comparing locations doesn't mean starting again.</span></li>
+          <li><span><strong>Filters stay in context,</strong> with no page jump when a preference changes.</span></li>
+          <li><span><strong>A compact date rail</strong> surfaces more dates and times at once, with numbered markers linking the list to the map.</span></li>
+        </ul>
+
+        <div class="screen-panel reveal" style="margin-top: 40px;">
+          <img class="shot screen-single" src="assets/bupa/v2-date-rail.png" alt="Compact date rail with availability indicators and time slots" style="max-width: 720px;" />
+        </div>
+        <p class="img-caption">The compact date rail: scrolls horizontally, and the time slots update with the selected date.</p>
+
+        <div class="callout" style="margin-top: 48px;">
+          <p>"Consolidation reduces navigation, but adds density. One page was now doing several jobs, and small laptops exposed that trade-off directly."</p>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 8. FILTERS -->
+      <div class="section reveal">
+        <p class="section-label">Filter Craft</p>
+        <h2 class="section-heading">Why we kept <em>filters visible</em></h2>
+        <p class="body-text">We compared visible filter controls against options tucked behind a menu, using user testing and FullStory session review. With up to five filters, keeping them exposed meant people didn't have to find and remember them. Sticky filters stayed in view while scrolling, so the search could be adjusted in context.</p>
+
+        <div class="stat-row">
+          <div class="stat-item">
+            <p class="stat-num">8<em>/10</em></p>
+            <p class="stat-label">users preferred exposed filters to a hidden menu</p>
+          </div>
+        </div>
+
+        <p class="body-text">I also defined clear component states. An open dropdown is not the same as an applied filter, and the interface needed to make that obvious: one dropdown at a time, a selection closes it, and "Clear all" restores the defaults and accurate counts.</p>
+
+        <div class="screen-panel reveal">
+          <div class="screen-row wide">
+            <figure><img class="shot" src="assets/bupa/filter-default.png" alt="Filter pills in their default state" /><figcaption>Default</figcaption></figure>
+            <figure><img class="shot" src="assets/bupa/filter-open.png" alt="Doctor preference filter open with an option highlighted" /><figcaption>Open + selecting</figcaption></figure>
+            <figure><img class="shot" src="assets/bupa/filter-applied.png" alt="Filters applied with a reset action visible" /><figcaption>Applied + reset</figcaption></figure>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 9. CONTENT + STATES -->
+      <div class="section reveal">
+        <p class="section-label">Content + States</p>
+        <h2 class="section-heading">Honest about <em>what we know</em></h2>
+        <p class="body-text">Different states need different answers. A search that's still loading isn't the same as one that found nothing, and a failed request doesn't mean there's no availability. I designed distinct states for each, so we only ever tell someone "no appointments" once the system has actually confirmed it.</p>
+        <p class="body-text">The API's 120-day limit raised a content question too. Working with Content Design, we tested "120 days" against "4 months" to see which people understood more easily.</p>
+
+        <div class="stat-row">
+          <div class="stat-item">
+            <p class="stat-num">95<em>%</em></p>
+            <p class="stat-label">found "4 months" clearer than "120 days"</p>
+          </div>
+        </div>
+
+        <div class="screen-panel reveal">
+          <div class="screen-row wide">
+            <figure style="flex-basis: 340px;"><img class="shot" src="assets/bupa/loading-state.png" alt="Loading state: finding appointments at a clinic" /><figcaption>Loading ≠ empty</figcaption></figure>
+            <figure style="flex-basis: 420px;"><img class="shot" src="assets/bupa/v2-empty-state.png" alt="Confirmed empty state: we don't have any availability in the next four months, with options to edit preferences or call" /><figcaption>Confirmed empty, with a way forward</figcaption></figure>
+          </div>
+        </div>
+        <p class="img-caption">Every message follows the same framework: name the state honestly, give a useful next action, and match the copy to what the API can actually do.</p>
+      </div>
+
+      <hr />
+
+      <!-- 10. RESULTS -->
+      <div class="section reveal">
+        <p class="section-label">A/B Test Results</p>
+        <h2 class="section-heading">Reading B2C and B2B <em>separately</em></h2>
+        <p class="body-text">We A/B tested the consolidated picker against the original journey, with appointment bookings as the primary metric and the two audiences read separately. That split turned out to be the most important decision in the whole test.</p>
+
+        <div class="stat-row">
+          <div class="stat-item">
+            <p class="stat-num">+6.7<em>%</em></p>
+            <p class="stat-label">B2C booking completion</p>
+          </div>
+          <div class="stat-item">
+            <p class="stat-num">+6.4<em>%</em></p>
+            <p class="stat-label">B2C time selection</p>
+          </div>
+          <div class="stat-item">
+            <p class="stat-num">−41.6<em>%</em></p>
+            <p class="stat-label">B2C edited searches</p>
+          </div>
+        </div>
+        <p class="stat-note">B2C booking completion reported at 93% significance; time selection and edited searches at 99%. Figures are relative changes.</p>
+
+        <p class="body-text">For individual customers, the signal was positive: more bookings, more people choosing a time, and far fewer having to go back and edit their search. For corporate members, conversion moved slightly down (−1.7%), though not significantly. Rather than call it a win and move on, we treated the B2B result as the next problem to solve.</p>
+      </div>
+
+      <hr />
+
+      <!-- 11. B2B DEEP DIVE -->
+      <div class="section reveal">
+        <p class="section-label">B2B Deep Dive</p>
+        <h2 class="section-heading">Two different <em>jobs to be done</em></h2>
+        <p class="body-text">We brought together FullStory, Amplitude, Optimal and in-person user testing to work out what was happening. The funnel showed the gap appeared before Complete Booking, while the later steps performed equally in both versions. Research with Bupa customers pointed to unclear active filters, a duplicated clinic list, and guidance that people often missed.</p>
+
+        <div class="img-full reveal" style="margin-top: 32px;">
+          <img src="assets/bupa/diagnostic-annotations.png" alt="V2 design annotated with diagnostic research findings" />
+        </div>
+        <p class="img-caption">Diagnostic findings mapped onto the V2 design.</p>
+
+        <div class="callout">
+          <p>"I would maybe question why we've got the two options, cause you've got the clinics at the top and clinics going down."</p>
+        </div>
+
+        <p class="body-text">The most interesting insight was about intent. Date interaction was a strong signal in B2B sessions, which suggested corporate members often come with a different mental model.</p>
+
+        <div class="two-col-text reveal" style="margin-top: 32px;">
+          <div>
+            <h3>"Find the <em>soonest slot</em>"</h3>
+            <p>The job the redesign served well. Show the first viable appointment and nearby alternatives, ranked by availability. A strong fit for many individual customers.</p>
+          </div>
+          <div>
+            <h3>"Fit an appointment <em>to my date</em>"</h3>
+            <p>Often the B2B job. People booking around work already have a day in mind, so they need date selection to be prominent, not tucked into a compact rail.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 12. WHAT'S NEXT -->
+      <div class="section reveal">
+        <p class="section-label">Iteration</p>
+        <h2 class="section-heading">Refining <em>and testing again</em></h2>
+        <p class="body-text">The next iterations are in build now, and we'll A/B test and user-test them with both B2B and B2C to see whether conversion improves for one group or both.</p>
+
+        <div class="outcomes-bento">
+          <div class="o-card">
+            <p class="o-card-num">01</p>
+            <p class="o-card-title">Restore <em>date intent</em></p>
+            <p class="o-card-body">Bring prominent date selection back for people who need to fit an appointment around a specific day, alongside the soonest-slot route.</p>
+          </div>
+          <div class="o-card">
+            <p class="o-card-num">02</p>
+            <p class="o-card-title">Make selections <em>explicit</em></p>
+            <p class="o-card-body">Show active values, not generic labels like "Filter by distance", and explain the ranking: "Sorted by distance" or "Next available".</p>
+          </div>
+          <div class="o-card">
+            <p class="o-card-num">03</p>
+            <p class="o-card-title">One clinic <em>decision</em></p>
+            <p class="o-card-body">Remove the duplicated clinic cards, or make each one genuinely useful with next availability, distance and a direct action.</p>
+          </div>
+          <div class="o-card">
+            <p class="o-card-num">04</p>
+            <p class="o-card-title">Accessible <em>availability</em></p>
+            <p class="o-card-body">Don't rely on colour alone. Pair availability dots with labels, shapes and counts, and validate keyboard, focus and reduced motion.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 13. REFLECTION -->
+      <div class="section reveal">
+        <p class="section-label">Reflection</p>
+        <h2 class="section-heading">What I took <em>away</em></h2>
+
+        <div class="well-grid">
+          <div class="well-col went-well">
+            <h3>What <em>worked</em></h3>
+            <ul>
+              <li>Reframing the problem from availability to visibility gave the whole team a shared, testable direction</li>
+              <li>Reading B2C and B2B separately stopped a blended average from hiding a real difference between audiences</li>
+              <li>Designing distinct loading, empty and error states kept the experience honest about what the system actually knew</li>
+              <li>Working closely with content and engineering meant copy matched API reality, not the other way round</li>
+            </ul>
+          </div>
+          <div class="well-col didnt-well">
+            <h3>What I'd <em>do differently</em></h3>
+            <ul>
+              <li>Separate the jobs earlier. Soonest availability and a specific date are different intents and need distinct patterns</li>
+              <li>Prototype the constraints sooner: small laptops, keyboard paths, loading states and returning from login</li>
+              <li>Test copy and selected states with target customers earlier, not only with colleagues</li>
+              <li>Keep uncertainty visible, with segment, sample and interim versus final evidence clearly labelled throughout</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CASE NAV -->
+    <div class="cs-nav">
+      <a href="cs-motion-course.html">← Previous: Motion Design Course</a>
+      <a href="index.html">Back to work →</a>
+    </div>
+
+  </div>
+
+  <script>
+    const PASS = 'bupa';
+    const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:';
+    if (isLocal) {
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('page').style.display = 'block';
+      initReveal();
+    }
+
+    function checkPassword() {
+      const val = document.getElementById('pwInput').value;
+      if (val === PASS) {
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('page').style.display = 'block';
+        initReveal();
+      } else {
+        document.getElementById('gateError').classList.add('show');
+        document.getElementById('pwInput').value = '';
+        document.getElementById('pwInput').focus();
+      }
+    }
+
+    document.getElementById('pwInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkPassword();
+      document.getElementById('gateError').classList.remove('show');
+    });
+
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+  </script>
+
+</body>
+</html>
