@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky Sports · Amy Hirrell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F5F4F0; --ink: #0D0D0B; --muted: #6B685F;
+      --border: #DDDAD4; --accent: #E8003D; --white: #FFFFFF;
+      --card-bg: #ECEAE4; --dark: #0A0A14;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+
+    /* PASSWORD GATE */
+    #gate { position: fixed; inset: 0; z-index: 9999; background: var(--dark); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 48px; }
+    .gate-logo { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: rgba(255,255,255,0.6); letter-spacing: -0.01em; }
+    .gate-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-align: center; }
+    .gate-title { font-family: 'Fraunces', serif; font-size: clamp(28px, 4vw, 44px); font-weight: 200; color: #fff; text-align: center; line-height: 1.15; letter-spacing: -0.02em; }
+    .gate-title em { font-style: italic; color: rgba(255,255,255,0.5); }
+    .gate-form { display: flex; gap: 0; width: 100%; max-width: 400px; }
+    .gate-input { flex: 1; padding: 16px 20px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-right: none; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 300; outline: none; }
+    .gate-input::placeholder { color: rgba(255,255,255,0.3); }
+    .gate-input:focus { border-color: var(--accent); }
+    .gate-btn { padding: 16px 28px; background: var(--accent); border: none; color: #fff; font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; transition: opacity 0.2s; }
+    .gate-btn:hover { opacity: 0.85; }
+    .gate-error { font-size: 13px; color: var(--accent); opacity: 0; transition: opacity 0.2s; }
+    .gate-error.show { opacity: 1; }
+    #page { display: none; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 0 48px; height: 64px; background: rgba(10,10,20,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-logo { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 300; text-decoration: none; color: #fff; letter-spacing: -0.01em; }
+    .nav-back { display: flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.8); transition: color 0.2s, gap 0.25s; }
+    .nav-back:hover { color: #fff; gap: 14px; }
+
+    /* HERO */
+    .cs-hero { padding-top: 64px; min-height: 88vh; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 72px; padding-left: 48px; padding-right: 48px; background: #060D1F; }
+    .hero-bg { position: absolute; inset: 0; overflow: hidden; background: #060D1F; }
+    .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,13,31,1) 0%, rgba(6,13,31,0.6) 50%, rgba(6,13,31,0.15) 100%); }
+    .hero-video { position: absolute; top: 0; right: 0; width: 52%; height: 100%; object-fit: cover; object-position: center; opacity: 0.75;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 20%, rgba(0,0,0,0.8) 45%, black 100%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 20%, rgba(0,0,0,0.8) 45%, black 100%);
+    }
+    .cs-hero-content { position: relative; z-index: 1; }
+    .cs-eyebrow { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 20px; }
+    .nda-pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(232,0,61,0.5); padding: 6px 16px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(232,0,61,0.9); margin-bottom: 24px; }
+    .cs-title { font-family: 'Fraunces', serif; font-size: clamp(56px, 9vw, 120px); font-weight: 200; line-height: 0.92; letter-spacing: -0.03em; color: #fff; margin-bottom: 16px; }
+    .cs-subtitle { font-family: 'Fraunces', serif; font-size: clamp(18px, 2.6vw, 34px); font-weight: 200; font-style: italic; color: rgba(255,255,255,0.75); margin-bottom: 48px; }
+    .cs-meta-row { display: flex; gap: 48px; flex-wrap: wrap; }
+    .cs-meta-label { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .cs-meta-value { font-size: 15px; color: rgba(255,255,255,0.87); }
+
+    /* BODY */
+    .cs-body { max-width: 1080px; margin: 0 auto; padding: 96px 48px 120px; }
+    .section { margin-bottom: 88px; }
+    .section-label { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .section-heading { font-family: 'Fraunces', serif; font-size: clamp(28px, 3vw, 44px); font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 28px; }
+    .section-heading em { font-style: italic; }
+    .body-text { font-size: 16px; color: var(--muted); line-height: 1.9; margin-bottom: 20px; max-width: 680px; }
+    .body-text strong { color: var(--ink); font-weight: 500; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 72px 0; }
+
+    .callout { background: var(--card-bg); border-left: 3px solid var(--accent); padding: 28px 32px; margin: 32px 0; max-width: 720px; }
+    .callout p { font-size: 19px; font-family: 'Fraunces', serif; font-weight: 300; font-style: italic; line-height: 1.6; color: var(--ink); }
+
+    .findings { list-style: none; margin: 24px 0; max-width: 680px; }
+    .findings li { padding: 16px 0; border-bottom: 1px solid var(--border); font-size: 16px; color: var(--muted); line-height: 1.7; display: flex; gap: 16px; align-items: baseline; }
+    .findings li::before { content: '-'; color: var(--accent); flex-shrink: 0; }
+    .findings li:first-child { border-top: 1px solid var(--border); }
+    .findings li strong { color: var(--ink); font-weight: 500; }
+
+    .role-card { background: var(--ink); padding: 40px; margin: 32px 0; max-width: 720px; }
+    .role-card h3 { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: #fff; margin-bottom: 20px; }
+    .role-card ul { list-style: none; }
+    .role-card ul li { font-size: 16px; color: rgba(245,244,240,0.87); line-height: 1.8; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; gap: 12px; }
+    .role-card ul li::before { content: '↳'; color: var(--accent); flex-shrink: 0; }
+    .role-card ul li:last-child { border-bottom: none; }
+
+    .two-col-text { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 32px; }
+    .two-col-text h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; margin-bottom: 14px; }
+    .two-col-text h3 em { font-style: italic; }
+    .two-col-text p { font-size: 16px; color: var(--muted); line-height: 1.8; }
+
+    .img-full { width: calc(100% + 96px); margin-left: -48px; margin-right: -48px; line-height: 0; margin-top: 48px; overflow: hidden; }
+    .img-full img { width: 100%; display: block; }
+    .img-caption { font-size: 14px; font-style: italic; color: var(--muted); margin-top: 12px; }
+
+    .img-two { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; }
+    .img-two img { width: 100%; display: block; }
+
+    .img-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; margin-top: 40px; }
+    .img-three img { width: 100%; display: block; }
+
+    .img-four { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 2px; margin-top: 40px; }
+    .img-four img { width: 100%; display: block; }
+
+    .brand-split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 48px; }
+    .brand-split-col { display: flex; flex-direction: column; gap: 16px; }
+    .brand-split-heading { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; }
+    .brand-split-heading em { font-style: italic; }
+    .brand-split-body { font-size: 15px; color: var(--muted); line-height: 1.8; }
+    .brand-split-img { width: 100%; display: block; margin-top: 8px; }
+
+    .device-stack { position: relative; margin-top: 8px; padding-bottom: 18%; }
+    .device-stack-tv { width: 100%; display: block; border-radius: 6px; }
+    .device-stack-phone { position: absolute; bottom: 0; left: -7%; width: 34%; display: block; filter: drop-shadow(0 12px 32px rgba(0,0,0,0.5)); }
+
+    .phone-pair { display: flex; justify-content: center; gap: 32px; margin-top: 40px; }
+    .phone-pair img { width: 260px; height: auto; display: block; flex-shrink: 0; }
+
+    .sc-intro { display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: start; margin-bottom: 48px; }
+    .sc-intro-text { }
+    .sc-intro-text .body-text { max-width: 100%; }
+    .sc-intro-img img { width: 100%; display: block; border-radius: 16px; }
+
+    .tech-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin: 48px 0; }
+    .tech-card { background: var(--dark); padding: 44px 36px 40px; border-top: 2px solid var(--accent); }
+    .tech-card-num { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 300; color: var(--accent); letter-spacing: 0.16em; text-transform: uppercase; line-height: 1; margin-bottom: 28px; opacity: 0.7; }
+    .tech-card-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; color: #fff; margin-bottom: 16px; line-height: 1.15; letter-spacing: -0.01em; }
+    .tech-card-title em { font-style: italic; color: rgba(255,255,255,0.55); }
+    .tech-card-body { font-size: 15px; color: rgba(245,244,240,0.65); line-height: 1.85; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; }
+
+    .outcomes-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; width: calc(100% + 96px); margin-left: -48px; margin-top: 40px; }
+    .o-card { background: var(--dark); padding: 52px 48px; }
+    .o-card-num { font-family: 'Fraunces', serif; font-size: 48px; font-weight: 200; font-style: italic; color: rgba(255,255,255,0.08); line-height: 1; margin-bottom: 20px; }
+    .o-card-title { font-family: 'Fraunces', serif; font-size: clamp(20px, 2vw, 28px); font-weight: 300; color: #fff; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 20px; }
+    .o-card-title em { font-style: italic; color: rgba(255,255,255,0.4); }
+    .o-card-body { font-size: 16px; color: rgba(245,244,240,0.78); line-height: 1.85; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; }
+
+    .stat-row { display: flex; gap: 48px; flex-wrap: wrap; margin: 40px 0; }
+    .stat-item { }
+    .stat-num { font-family: 'Fraunces', serif; font-size: clamp(40px, 5vw, 64px); font-weight: 200; color: var(--ink); line-height: 1; letter-spacing: -0.03em; }
+    .stat-num em { font-style: italic; color: var(--accent); }
+    .stat-label { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+
+    .well-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin: 32px 0; }
+    .well-col { background: var(--bg); padding: 32px 28px; }
+    .well-col h3 { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; margin-bottom: 20px; }
+    .well-col h3 em { font-style: italic; }
+    .well-col ul { list-style: none; }
+    .well-col ul li { font-size: 16px; color: var(--muted); line-height: 1.7; padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: baseline; }
+    .well-col ul li:last-child { border-bottom: none; }
+    .well-col ul li::before { flex-shrink: 0; font-size: 13px; }
+    .went-well li::before { content: '✓'; color: #22c55e; }
+    .didnt-well li::before { content: '↯'; color: var(--accent); }
+
+    .cs-nav { display: flex; justify-content: space-between; align-items: center; padding: 40px 48px; border-top: 1px solid var(--border); background: var(--white); }
+    .cs-nav a { display: flex; align-items: center; gap: 10px; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; color: var(--muted); transition: color 0.2s, gap 0.25s; }
+    .cs-nav a:hover { color: var(--ink); gap: 16px; }
+
+    @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .reveal { opacity: 0; }
+    .reveal.visible { animation: reveal 0.7s ease forwards; }
+
+    @media (max-width: 900px) {
+      .hero-video { display: none; }
+      nav { padding: 0 24px; }
+      .cs-hero { padding-left: 24px; padding-right: 24px; }
+      .cs-body { padding: 64px 24px 80px; }
+      .img-full { width: 100%; margin-left: 0; margin-right: 0; }
+      .two-col-text { grid-template-columns: 1fr; gap: 32px; }
+      .outcomes-bento { grid-template-columns: 1fr; width: 100%; margin-left: 0; }
+      .well-grid { grid-template-columns: 1fr; }
+      .sc-intro { grid-template-columns: 1fr; }
+      .sc-intro-img { max-width: 240px; }
+      .tech-cards { grid-template-columns: 1fr; }
+      .img-two { grid-template-columns: 1fr; }
+      .img-three { grid-template-columns: 1fr; }
+      .img-four { grid-template-columns: 1fr 1fr; }
+      .stat-row { gap: 32px; }
+      .cs-nav { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PASSWORD GATE -->
+  <div id="gate">
+    <p class="gate-logo">Amy Hirrell</p>
+    <div style="text-align:center;">
+      <p class="gate-label" style="margin-bottom: 16px;">Case Study · NDA Protected</p>
+      <p class="gate-title">Sky Sports <em>Global Unification</em></p>
+    </div>
+    <div style="width:100%;max-width:400px;">
+      <div class="gate-form">
+        <input class="gate-input" id="pwInput" type="password" placeholder="Enter password" autocomplete="off" />
+        <button class="gate-btn" onclick="checkPassword()">Enter</button>
+      </div>
+      <p class="gate-error" id="gateError">Incorrect password. Please try again.</p>
+    </div>
+  </div>
+
+  <!-- PAGE CONTENT (hidden until password entered) -->
+  <div id="page">
+
+    <nav>
+      <a class="nav-logo" href="index.html">Amy Hirrell</a>
+      <a class="nav-back" href="index.html">← Back to work</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="cs-hero">
+      <div class="hero-bg"></div>
+      <video class="hero-video" id="heroVideo" src="assets/sky-sports/hero-bumper.mp4" autoplay muted playsinline></video>
+      <div class="cs-hero-content">
+        <p class="cs-eyebrow">Case Study · 03 · Sky</p>
+        <div class="nda-pill">NDA Protected</div>
+        <h1 class="cs-title">Sky Sports</h1>
+        <p class="cs-subtitle">Unifying a global sports platform across every screen</p>
+        <div class="cs-meta-row">
+          <div><p class="cs-meta-label">Product</p><p class="cs-meta-value">Sky Sports · Xfinity Sports · Global</p></div>
+          <div><p class="cs-meta-label">My Role</p><p class="cs-meta-value">Lead Designer</p></div>
+          <div><p class="cs-meta-label">Team</p><p class="cs-meta-value">4 designers + ~30 person product team</p></div>
+          <div><p class="cs-meta-label">Scope</p><p class="cs-meta-value">Brand rollout · Design system · Score Centres · Global syndication</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cs-body">
+
+      <!-- 1. CONTEXT -->
+      <div class="section reveal">
+        <p class="section-label">The Context</p>
+        <h2 class="section-heading">Eleven brands. <em>Three products. One problem.</em></h2>
+        <p class="body-text">Sky Sports had grown into something sprawling. What started as a broadcaster had become a multi-platform product family: a web experience, a mobile app, a TV product, each built by different teams at different times, each carrying its own visual language. And beneath all of that, eleven separate channel brands. Premier League, F1, NFL, Golf, Cricket, Racing, Mix, Arena, News, Action, Main Event. Each with its own logo, colour system, and assets, designed for on-air television, not for digital screens.</p>
+        <p class="body-text">The result was a product ecosystem that couldn't quite talk to itself. A fan who moved between Sky Sports on their phone, their tablet, and their TV encountered three different experiences. The brand they knew from the telly didn't translate cleanly to the app. And internationally, as Sky's US partner Comcast built out Xfinity Sports in parallel, there was a real question: how do you build something that could eventually work as one platform, wherever it lives?</p>
+
+        <div class="callout">
+          <p>"Fans don't think in channels. They think in teams, in moments, in the sport they love. The product needed to start thinking that way too."</p>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 2. MY ROLE -->
+      <div class="section reveal">
+        <p class="section-label">My Role</p>
+        <h2 class="section-heading">Leading the <em>bridge between brand and product</em></h2>
+        <p class="body-text">When Sky Creative delivered the brand refresh, it arrived as a broadcast identity. My job was to take that work and make it real across digital platforms (web, iOS, Android, and TV) while leading a team of four designers through a phased rollout that had to keep pace with a product roadmap that wasn't slowing down for anyone.</p>
+
+        <div class="role-card reveal">
+          <h3>Lead Designer</h3>
+          <ul>
+            <li>Led a team of four designers through a phased brand rollout across all Sky Sports digital platforms</li>
+            <li>Worked directly with Sky Creative to translate broadcast brand assets into digitally suitable components</li>
+            <li>Planned and managed the technical audit of the new typeface across the entire product</li>
+            <li>Identified and resolved platform-specific constraints including textured gradient rendering on Android and glyph compatibility</li>
+            <li>Defined the design approach for Score Centres as the flagship personalised fan experience</li>
+            <li>Worked with the design system team to build a global sports design system to underpin the syndication model, allowing the platform to power Xfinity Sports with the brand swapped at the surface</li>
+            <li>Led the mobile and web design alongside the TV experience, ensuring the unified system and brand refresh translated consistently across all form factors</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 3. THE BRAND REFRESH -->
+      <div class="section reveal">
+        <p class="section-label">The Brief</p>
+        <h2 class="section-heading">The new brand. <em>Applied for UK and Europe.</em></h2>
+        <p class="body-text">The brand refresh from Sky Creative was ambitious. A new unified Sky Sports mark. A new typeface. Rich textured gradients as a signature visual device. Team and sport colour treatments that would flood the screen in the fan's colours, making the product feel personal rather than corporate. The lozenge, Sky Sports' iconic mark, evolved into a dynamic graphic element that could frame content, carry motion, and express energy across any surface.</p>
+        <p class="body-text">It looked extraordinary. It was also, in practice, one of the more complex briefs to land on a product design team. Broadcast assets don't behave the same way at 375 pixels as they do on a 65-inch screen. The team's job was to close that gap, at speed.</p>
+
+        <div style="display: flex; justify-content: center; margin: 40px 0 8px;">
+          <img src="assets/sky-sports/ss-mobile-redesign.png" alt="Manchester United personalised home screen concept, After Open state showing team colours, player cutouts and live match score" style="width: 280px; height: auto; display: block;" />
+        </div>
+        <p class="img-caption" style="text-align: center; margin-bottom: 40px;">Early concept for the personalised team open state: a Manchester United home screen with the full brand treatment applied to mobile, including team colours, player imagery, and live score integration.</p>
+
+        <div class="img-full reveal">
+          <img src="assets/sky-sports/team-colour-treatment.jpg" alt="Sky Sports team colour treatment applied globally across web and mobile, live match on desktop alongside personalised mobile sidebar in team colours" />
+        </div>
+        <p class="img-caption">The new brand applied globally: team colours, live match integration, and personalised sport tabs working across web and mobile simultaneously.</p>
+      </div>
+
+      <hr />
+
+      <!-- 4. TECHNICAL CHALLENGES -->
+      <div class="section reveal">
+        <p class="section-label">The Challenges</p>
+        <h2 class="section-heading">The work <em>nobody sees</em></h2>
+        <p class="body-text">The parts of a brand refresh that make it into presentations are always the beautiful ones. The reality of rolling it out across a live product, across multiple platforms, with a roadmap running in parallel, is considerably messier. Three challenges in particular defined this phase of the work.</p>
+
+        <div class="tech-cards reveal">
+          <div class="tech-card">
+            <p class="tech-card-num">01</p>
+            <p class="tech-card-title">Textured gradients <em>on Android</em></p>
+            <p class="tech-card-body">The brand's signature textured gradients rendered differently across Android devices: banding, artefacting, inconsistent colour fidelity. We worked through each treatment to preserve the brand intent without degrading the experience on millions of handsets.</p>
+          </div>
+          <div class="tech-card">
+            <p class="tech-card-num">02</p>
+            <p class="tech-card-title">Glyph <em>compatibility</em></p>
+            <p class="tech-card-body">Sport is data-dense: scores, times, stats, table positions. The new typeface had glyph support gaps across platforms, so identifying where characters would fail and defining fallback behaviour was painstaking work with a real impact on the finished product.</p>
+          </div>
+          <div class="tech-card">
+            <p class="tech-card-num">03</p>
+            <p class="tech-card-title">A full product-wide <em>font audit</em></p>
+            <p class="tech-card-body">Every surface, every screen, every instance of type across web, mobile, and TV had to be assessed, mapped, and updated. A huge undertaking absorbed into live work, with no dedicated runway and a roadmap that kept moving throughout.</p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top: 48px;">
+          <p>"The roadmap didn't slow down for the brand refresh. We had to absorb it, solve it, and ship it, while everything else kept moving."</p>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 5. SCORE CENTRES -->
+      <div class="section reveal">
+        <p class="section-label">Product Focus</p>
+        <h2 class="section-heading">Score Centres. <em>The fan's home for the match.</em></h2>
+
+        <div class="sc-intro reveal">
+          <div class="sc-intro-text">
+            <p class="body-text" style="margin-bottom:20px;">Football drives over 80% of consumption on the Sky Sports app. If you were going to show what the new brand could do in a digital product, Score Centres were the right place to do it: the highest-traffic surface, the most emotionally charged context, and the one that genuinely mattered to fans.</p>
+            <p class="body-text">The ambition was to design a destination that covered the full arc of a match: the build-up, the 90 minutes, and everything after. Not just live scores, but the complete experience of being a fan, whether you were watching or following from somewhere else.</p>
+            <div class="stat-row" style="margin: 28px 0 0;">
+              <div class="stat-item">
+                <p class="stat-num">80<em>%+</em></p>
+                <p class="stat-label">of app consumption driven by football</p>
+              </div>
+              <div class="stat-item">
+                <p class="stat-num">20<em>k+</em></p>
+                <p class="stat-label">automated team pages built into the platform</p>
+              </div>
+              <div class="stat-item">
+                <p class="stat-num">4</p>
+                <p class="stat-label">phases: pre-match, build-up, live, post-match</p>
+              </div>
+            </div>
+          </div>
+          <div class="sc-intro-img">
+            <img src="assets/sky-sports/event-centre.png" alt="Sky Sports Event Centre, live match view on mobile" />
+          </div>
+        </div>
+
+        <div class="two-col-text reveal" style="margin-top: 48px;">
+          <div>
+            <h3>Build-up <em>before the whistle</em></h3>
+            <p>From the moment fixtures are announced, the Event Centre is open. Line-ups, previews, score predictors, league tables, and team news, all available to all users, whether they subscribe or not.</p>
+          </div>
+          <div>
+            <h3>Live <em>in the moment</em></h3>
+            <p>Live streams for subscribers, real-time stats, key moments and clips, commentary, and live score updates, all in one place, without having to leave the match context.</p>
+          </div>
+        </div>
+
+        <div class="img-four reveal">
+          <img src="assets/sky-sports/key-moments.png" alt="Key moments tab" />
+          <img src="assets/sky-sports/stats.png" alt="Match stats tab" />
+          <img src="assets/sky-sports/table.png" alt="League table tab" />
+          <img src="assets/sky-sports/lineups.png" alt="Team lineups tab" />
+        </div>
+        <p class="img-caption">The full Score Centre tab structure: Key Moments, Stats, Table, and Lineups, all part of one continuous match experience.</p>
+
+        <p class="body-text" style="margin-top: 40px;">Post-match, the experience shifts: highlights, match reports, analysis, and interactive player ratings. The Score Centre becomes a place to reflect and debate, not just to check the score.</p>
+
+        <div class="img-full reveal">
+          <img src="assets/sky-sports/sky-sports-tv.png" alt="Sky Sports on TV, live Score Centre with team sidebar and real-time stats in the new brand" />
+        </div>
+        <p class="img-caption">The Score Centre concept extended to desktop: live match alongside real-time scores and a personalised team sidebar, all in the new brand.</p>
+
+        <p class="body-text" style="margin-top: 40px;">The same patterns also needed to work for American football, which brought its own nuances. Different game structure, different stats, different data density: quarters, yards, downs, and a completely different rhythm of play. Designing a system flexible enough to serve both sports without feeling generic for either was one of the more interesting design challenges of the project.</p>
+      </div>
+
+      <hr />
+
+      <!-- 6. GLOBAL MODEL -->
+      <div class="section reveal">
+        <p class="section-label">The Global Picture</p>
+        <h2 class="section-heading">Build once. <em>Brand everywhere.</em></h2>
+        <p class="body-text">The ambition wasn't just to fix Sky Sports in the UK. The bigger opportunity, the same one we'd established with Sky Glass, was to build the platform at a global level, with the ability to swap the brand layer for different territories and partners.</p>
+        <p class="body-text">Xfinity Sports, built with Sky's US partner Comcast, was the clearest expression of this. It's a standalone product with its own brand, its own sports context (NBA, NFL, March Madness alongside Premier League and F1), and its own audience. But at the platform level, the features, the architecture, the patterns. The work the team was doing on Sky Sports in the UK was the foundation it could be built on. Swap the brand, localise the content, keep the intelligence underneath.</p>
+
+        <div class="phone-pair reveal">
+          <img src="assets/sky-sports/uk-home-mobile.png" alt="Sky Sports UK mobile home screen" />
+          <img src="assets/sky-sports/xfinity-home.png" alt="Xfinity Sports mobile home screen, For You feed with NBA and NFL" />
+        </div>
+        <p class="img-caption">Sky Sports UK and Xfinity Sports: different brands, different sports contexts, same underlying platform thinking: personalised home, team-first navigation, live sport at the surface.</p>
+
+        <div class="img-full reveal" style="margin-top: 40px;">
+          <img src="assets/sky-sports/global-product.png" alt="Global product family, Xumo across TV, laptop, tablet and mobile showing the multi-device, multi-brand syndication model" />
+        </div>
+        <p class="img-caption">The global product family: one platform architecture, multiple brand expressions across TV, laptop, tablet, and mobile.</p>
+
+        <div class="img-full reveal" style="margin-top: 40px;">
+          <img src="assets/sky-sports/flyers-tv.png" alt="Xfinity Sports on TV, Live NHL Philadelphia Flyers vs Calgary Flames with team colour hero treatment" />
+        </div>
+        <p class="img-caption">NHL on Xfinity Sports TV. The same team-colour hero, live score treatment, and sport patterns, extended to ice hockey for the US market.</p>
+
+        <div class="brand-split reveal">
+          <div class="brand-split-col">
+            <h3 class="brand-split-heading">Sky Sports <em>UK and Europe</em></h3>
+            <p class="brand-split-body">The brand refresh launched across Sky Sports in the UK and European markets, bringing the new visual identity to the app, web, and TV. The phased approach meant the team could ship incrementally without breaking the live product.</p>
+            <img src="assets/sky-sports/devices-lockup.png" alt="Sky Sports across TV, tablet and mobile, UK and Europe" class="brand-split-img" />
+          </div>
+          <div class="brand-split-col">
+            <h3 class="brand-split-heading">Xfinity Sports <em>US standalone</em></h3>
+            <p class="brand-split-body">Xfinity Sports launched as an independent product for the US market, featuring NBA, NFL, Premier League, and more, built on the same global feature thinking, adapted for a different brand and a different fan culture.</p>
+            <div class="device-stack">
+              <img class="device-stack-tv" src="assets/sky-sports/xfinity-sports-tv.png" alt="Xfinity Sports on TV, Live NBA Bucks v 76ers with team colour hero and live sport this week rail" />
+              <img class="device-stack-phone" src="assets/sky-sports/xfinity-sports-mobile.png" alt="Xfinity Sports mobile home screen, NBA and NFL personalised For You feed" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 7. GLOBAL SHOWCASE -->
+      <div class="section reveal">
+        <p class="section-label">The Vision</p>
+        <h2 class="section-heading">A Global Sports <em>Showcase</em></h2>
+        <p class="body-text">The work came together in a Global Sports Showcase, a presentation of where the platform was heading, built around two core ideas: simple, personalised discovery, and deepening fandom. The showcase mapped a rolling roadmap of major moments across both US and UK sports through 2025 and into 2026, showing how the platform could be the home for every fan, in every market.</p>
+
+        <div class="img-two reveal">
+          <img src="assets/sky-sports/showcase-discovery.jpg" alt="Global Sports Showcase, Simple, Personalised Discovery board" />
+          <img src="assets/sky-sports/showcase-fandom.jpg" alt="Global Sports Showcase, Deepening Fandom board" />
+        </div>
+        <p class="img-caption">The Global Sports Showcase boards: Simple, Personalised Discovery and Deepening Fandom, the two pillars of the unified platform strategy.</p>
+
+        <div class="img-full reveal" style="margin-top: 40px; line-height: 0;">
+          <video src="assets/sky-sports/showcase.mp4" autoplay muted loop playsinline style="width: 100%; display: block;"></video>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 8. OUTCOMES -->
+      <div class="section reveal">
+        <p class="section-label">Outcomes</p>
+        <h2 class="section-heading">What <em>shipped</em></h2>
+
+        <div class="outcomes-bento">
+          <div class="o-card">
+            <p class="o-card-num">01</p>
+            <p class="o-card-title">Brand refresh <em>live across UK and Europe</em></p>
+            <p class="o-card-body">The new Sky Sports visual identity launched across the app, web, and TV in the UK and European markets. Team colour treatments, the new typeface, and the lozenge as a living graphic device, all working across platforms without compromising the product.</p>
+          </div>
+          <div class="o-card">
+            <p class="o-card-num">02</p>
+            <p class="o-card-title">Xfinity Sports <em>launched as a standalone US product</em></p>
+            <p class="o-card-body">Built on the same global feature architecture, Xfinity Sports launched in the US with its own brand, its own sports mix, and its own audience, demonstrating that the syndication model at the heart of this project actually works.</p>
+          </div>
+          <div class="o-card">
+            <p class="o-card-num">03</p>
+            <p class="o-card-title">Score Centres as <em>the flagship fan destination</em></p>
+            <p class="o-card-body">The Score Centre experience, covering the full arc of a match from build-up through to post-match analysis, launched on mobile. With football driving over 80% of app consumption, this was the highest-impact surface to get right.</p>
+          </div>
+          <div class="o-card">
+            <p class="o-card-num">04</p>
+            <p class="o-card-title">A platform built <em>for global scale</em></p>
+            <p class="o-card-body">The work established a design system and syndication model that could travel. Different brand, different market, same intelligent platform underneath. The same principle that made Sky Glass global, applied to sports.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- 9. REFLECTION -->
+      <div class="section reveal">
+        <p class="section-label">Reflection</p>
+        <h2 class="section-heading">What I took <em>away</em></h2>
+
+        <div class="well-grid">
+          <div class="well-col went-well">
+            <h3>What <em>worked</em></h3>
+            <ul>
+              <li>Treating the brand rollout as a phased design systems problem rather than a big-bang visual refresh, which meant we could ship incrementally and keep the product live throughout</li>
+              <li>Getting engineering involved early on the Android gradient and glyph challenges saved significant rework later</li>
+              <li>The Score Centres gave the team a clear flagship to rally around, making it easier to demonstrate the new brand at its best rather than spreading effort across every surface equally</li>
+              <li>The global syndication framing meant every design decision was being made with two audiences in mind from the start, which improved the quality of the thinking across the board</li>
+            </ul>
+          </div>
+          <div class="well-col didnt-well">
+            <h3>What I'd <em>push further</em></h3>
+            <ul>
+              <li>The font audit was large enough that, in hindsight, it warranted a dedicated sprint rather than being absorbed into live feature work, and the context-switching cost was real</li>
+              <li>Closer collaboration between the UK and US teams earlier in the process would have surfaced platform differences sooner and reduced duplication of effort on shared patterns</li>
+              <li>More structured documentation of the phased rollout decisions would have made knowledge transfer to the wider team significantly smoother as the work scaled</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CASE NAV -->
+    <div class="cs-nav">
+      <a href="cs-playlist.html">← Previous: Playlist</a>
+      <a href="cs-sky-go.html">Next: Sky Go →</a>
+    </div>
+
+  </div>
+
+  <script>
+    const heroVideo = document.getElementById('heroVideo');
+    let heroPlays = 0;
+    heroVideo.addEventListener('ended', () => {
+      heroPlays++;
+      if (heroPlays < 2) heroVideo.play();
+    });
+
+    const PASS = 'skysports';
+    const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:';
+    if (isLocal) {
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('page').style.display = 'block';
+      initReveal();
+    }
+
+    function checkPassword() {
+      const val = document.getElementById('pwInput').value;
+      if (val === PASS) {
+        document.getElementById('gate').style.display = 'none';
+        document.getElementById('page').style.display = 'block';
+        initReveal();
+      } else {
+        document.getElementById('gateError').classList.add('show');
+        document.getElementById('pwInput').value = '';
+        document.getElementById('pwInput').focus();
+      }
+    }
+
+    document.getElementById('pwInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkPassword();
+      document.getElementById('gateError').classList.remove('show');
+    });
+
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+  </script>
+
+</body>
+</html>
