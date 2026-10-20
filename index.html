@@ -236,6 +236,9 @@
     .cs3 .preview-label { color: rgba(255,255,255,0.2); }
     .cs4 { background: #0A0A1A; }
     .cs5 { background: #080808; }
+    .cs-sports { background: #060D1F; }
+    .cs-motion { background: #0A0810; }
+    .cs-bupa { background: #071A3A; }
 
     .case-arrow {
       display: inline-flex; align-items: center; gap: 8px;
@@ -439,7 +442,7 @@
         <span class="hero-greeting">Hi, I am</span>
         <h1 class="hero-headline">Amy</h1>
         <span class="hero-role-label">Lead Product Designer</span>
-        <p class="hero-blurb">20+ years designing products people genuinely love. One of the patent holders on Sky Glass, now globally syndicated. IS Award winner for British Gas's first design system. I design with empathy and deliver with impact.</p>
+        <p class="hero-blurb">20+ years designing products people love. One of the patent holders on Sky Glass, now globally syndicated. IS Award winner for British Gas's first design system. I design with empathy and deliver with impact.</p>
       </div>
       <div class="hero-portrait-wrap">
         <img class="hero-portrait" src="assets/amy-circle.png" alt="Amy Hirrell" />
@@ -457,6 +460,8 @@
       <span>Prototyping</span><span class="accent"> / </span>
       <span>Cross-functional Leadership</span><span class="accent"> / </span>
       <span>Figma</span><span class="accent"> / </span>
+      <span>Claude</span><span class="accent"> / </span>
+      <span>AI</span><span class="accent"> / </span>
       <span>Accessibility</span><span class="accent"> / </span>
       <span>0→1 Product Design</span><span class="accent"> / </span>
       <span>Product Strategy</span><span class="accent"> / </span>
@@ -466,6 +471,8 @@
       <span>Prototyping</span><span class="accent"> / </span>
       <span>Cross-functional Leadership</span><span class="accent"> / </span>
       <span>Figma</span><span class="accent"> / </span>
+      <span>Claude</span><span class="accent"> / </span>
+      <span>AI</span><span class="accent"> / </span>
       <span>Accessibility</span><span class="accent"> / </span>
       <span>0→1 Product Design</span><span class="accent"> / </span>
     </div>
@@ -475,7 +482,7 @@
   <section class="work" id="work">
     <div class="work-header reveal">
       <h2 class="work-title">Selected <em>Case Studies</em></h2>
-      <span class="work-count">05 projects</span>
+      <span class="work-count">08 projects</span>
     </div>
 
     <div class="case-list">
@@ -518,8 +525,27 @@
       </a>
 
       <!-- Case 3 -->
-      <a href="cs-sky-go.html" class="case-item reveal">
+      <a href="cs-sky-sports.html" class="case-item reveal">
         <span class="case-num">03</span>
+        <div class="case-main">
+          <div class="case-tags">
+            <span class="case-tag">Mobile · Web · TV</span>
+            <span class="case-tag">Sky Sports</span>
+            <span class="case-tag">NDA Protected</span>
+          </div>
+          <h3 class="case-name">Sky Sports<br><em>Unifying a global sports platform</em></h3>
+          <span class="case-arrow">View case study →</span>
+        </div>
+        <div class="case-preview cs-sports">
+          <div class="case-preview-inner">
+            <video src="assets/sky-sports/thumbnail.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+          </div>
+        </div>
+      </a>
+
+      <!-- Case 4 -->
+      <a href="cs-sky-go.html" class="case-item reveal">
+        <span class="case-num">04</span>
         <div class="case-main">
           <div class="case-tags">
             <span class="case-tag">Multi-screen</span>
@@ -536,9 +562,9 @@
         </div>
       </a>
 
-      <!-- Case 4 -->
+      <!-- Case 5 -->
       <a href="cs-design-system.html" class="case-item reveal">
-        <span class="case-num">04</span>
+        <span class="case-num">05</span>
         <div class="case-main">
           <div class="case-tags">
             <span class="case-tag">Design System</span>
@@ -555,9 +581,9 @@
         </div>
       </a>
 
-      <!-- Case 5 -->
+      <!-- Case 6 -->
       <a href="cs-bootloader.html" class="case-item reveal">
-        <span class="case-num">05</span>
+        <span class="case-num">06</span>
         <div class="case-main">
           <div class="case-tags">
             <span class="case-tag">Hardware</span>
@@ -573,6 +599,43 @@
           </div>
         </div>
       </a>
+      <!-- Case 7 -->
+      <a href="cs-motion-course.html" class="case-item reveal">
+        <span class="case-num">07</span>
+        <div class="case-main">
+          <div class="case-tags">
+            <span class="case-tag">Leadership</span>
+            <span class="case-tag">Craft</span>
+            <span class="case-tag">Sky · After Effects</span>
+          </div>
+          <h3 class="case-name">Motion Design Course<br><em>Upskilling a team to prototype with precision</em></h3>
+          <span class="case-arrow">View case study →</span>
+        </div>
+        <div class="case-preview cs-motion">
+          <div class="case-preview-inner">
+            <video src="assets/motion-course/guild-switcher-glance.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+          </div>
+        </div>
+      </a>
+
+      <!-- Case 8 -->
+      <a href="cs-bupa-appointments.html" class="case-item reveal">
+        <span class="case-num">08</span>
+        <div class="case-main">
+          <div class="case-tags">
+            <span class="case-tag">Web · Mobile</span>
+            <span class="case-tag">Bupa · Healthcare</span>
+            <span class="case-tag">NDA Protected</span>
+          </div>
+          <h3 class="case-name">Bupa<br><em>Appointment page redesign</em></h3>
+          <span class="case-arrow">View case study →</span>
+        </div>
+        <div class="case-preview cs-bupa">
+          <div class="case-preview-inner">
+            <img src="assets/bupa/hero-laptop.png" alt="Redesigned Bupa appointment page on a laptop" style="width:100%;height:100%;object-fit:contain;object-position:center;display:block;padding:8%;" />
+          </div>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -583,10 +646,13 @@
         <p class="about-eyebrow">About me</p>
         <h2 class="about-heading">Design that's <em>felt</em>,<br>not just seen</h2>
         <p class="about-body">
-          I'm Amy, a <strong>Lead Product Designer with 20+ years of experience</strong> building design systems, leading cross-functional teams, and shipping products used by millions. I bring rigour to research, clarity to strategy, and real craft to every screen I ship.
+          I'm Amy, a <strong>Lead Product Designer with 20+ years of experience</strong> building design systems, leading cross-functional teams, and shipping products used by millions. I bring rigour to research, clarity to strategy, and obsessive attention to craft and detail in everything I do.
         </p>
         <p class="about-body">
           Currently <strong>Lead UI Designer at Sky</strong> (10+ years), where I built the foundational design system for Sky Glass, now powering Entertainment OS across 8+ global markets and partners including Xumo, Hubbl and Rogers. I'm a named <strong>patent holder on the Sky Glass UI</strong> and an <strong>IS Award winner</strong> for building British Gas's first responsive design system, still live today.
+        </p>
+        <p class="about-body">
+          Currently <strong>Lead Product Designer at Bupa</strong>, leading design across four squads in the clinics value stream. Focused on helping people live longer, healthier, happier lives, through future-facing strategy, hands-on work that has directly moved conversion and NPS scores, line management, and contributing to new ways of working.
         </p>
         <p class="about-body">
           I design with empathy and deliver with impact. I mentor teams, collaborate across engineering, product and data, and advocate for accessible, user-centred design at every level of an organisation.
@@ -621,12 +687,12 @@
           <div class="skill-card">
             <div class="skill-icon">◈</div>
             <p class="skill-name">Leadership</p>
-            <p class="skill-desc">Mentoring junior designers, running design reviews, embedding design culture across teams.</p>
+            <p class="skill-desc">Mentoring and line managing designers, running design reviews, embedding design culture across teams.</p>
           </div>
           <div class="skill-card">
             <div class="skill-icon">⊕</div>
             <p class="skill-name">Collaboration</p>
-            <p class="skill-desc">Engineering, product, data, marketing I speak all the languages and make cross-functional work sing.</p>
+            <p class="skill-desc">I genuinely enjoy working across functions and bringing in as many perspectives as possible. The best work comes from respecting every voice around the table, not just the design one.</p>
           </div>
         </div>
       </div>
@@ -636,12 +702,12 @@
   <!-- PROCESS -->
   <section class="process" id="process">
     <p class="process-eyebrow reveal">How I work</p>
-    <h2 class="process-heading reveal">A process built for<br><em>real-world complexity</em></h2>
+    <h2 class="process-heading reveal">The way<br><em>I work</em></h2>
     <div class="process-steps">
       <div class="process-step reveal">
         <p class="step-num">01</p>
         <h3 class="step-name">Discover</h3>
-        <p class="step-desc">I start with the problem, not the solution. User interviews, competitor analysis, data deep-dives, and stakeholder alignment to build a shared picture of what we're actually solving.</p>
+        <p class="step-desc">I start with the problem, not the solution. Time spent here is never wasted: the clearer the problem, the better every decision that follows. User interviews, competitor analysis, data deep-dives, and stakeholder alignment to build a shared picture of what we're actually solving.</p>
       </div>
       <div class="process-step reveal">
         <p class="step-num">02</p>
